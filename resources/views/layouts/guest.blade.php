@@ -26,25 +26,43 @@
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans text-gray-900 antialiased bg-gray-100 dark:bg-gray-900">
+<body class="font-sans text-gray-900 antialiased bg-gradient-to-br from-[#ff416c] to-[#ff4b2b] dark:from-gray-900 dark:to-gray-800 transition-all duration-500">
 
+    <!-- Theme Toggle -->
     <button onclick="toggleTheme()"
-            class="absolute top-4 right-4 p-2 rounded text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
+            class="absolute top-5 right-5 p-2 rounded-full bg-white/20 dark:bg-gray-700/50 text-white hover:bg-white/30 dark:hover:bg-gray-600 transition backdrop-blur-sm shadow-md">
         🌓
     </button>
 
+    <!-- Main container -->
     <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
-        <div>
+
+        <!-- Logo -->
+        <div class="text-center transform hover:scale-105 transition">
             <a href="/">
-                <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+                <x-application-logo class="w-20 h-20 fill-current text-white dark:text-gray-300 drop-shadow-md" />
             </a>
+            <h1 class="mt-3 text-2xl font-bold text-white dark:text-gray-200 tracking-wide">
+                Welcome to {{ config('app.name', 'Laravel') }}
+            </h1>
         </div>
 
-        <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg">
+        <!-- Login Card -->
+        <div class="w-full sm:max-w-md mt-8 px-8 py-6 
+                    bg-white/95 dark:bg-gray-800/95 backdrop-blur-md 
+                    shadow-2xl rounded-2xl transform transition hover:-translate-y-1 hover:shadow-[#ff4b2b]/30">
+
             {{ $slot }}
+
         </div>
+
+        <!-- Footer -->
+        <p class="text-sm text-white/80 dark:text-gray-400 mt-6">
+            © {{ date('Y') }} {{ config('app.name', 'Laravel') }} — All rights reserved.
+        </p>
     </div>
 
+    <!-- Dark Mode Script -->
     <script>
         function toggleTheme() {
             const html = document.documentElement;

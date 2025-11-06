@@ -1,78 +1,63 @@
-<x-guest-layout>
-    <div class="flex justify-center items-center min-h-screen bg-gray-100 dark:bg-gray-900">
-        <div class="bg-white dark:bg-gray-800 shadow-lg rounded-2xl p-8 w-full max-w-md">
-            <h2 class="text-2xl font-semibold text-center text-gray-800 dark:text-gray-100 mb-6">
-                Sign In
-            </h2>
+<div id="loginModal" class="fixed inset-0 bg-black/60 flex justify-center items-center hidden z-50">
+    <div class="bg-white/95 dark:bg-gray-800 rounded-2xl w-96 shadow-2xl p-8 relative transform transition-all scale-95 hover:scale-100">
+        <!-- Close button -->
+        <button onclick="toggleModal()" class="absolute right-4 top-3 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-3xl leading-none">&times;</button>
 
-            {{-- Social Login Buttons --}}
-            {{--<div class="space-y-3 mb-6">
-                <a href="{{ route('auth.google') }}"
-                class="flex items-center justify-center gap-2 w-full py-2 border border-gray-300 rounded-lg hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-700">
-                    <img src="https://www.svgrepo.com/show/355037/google.svg" class="h-5 w-5" alt="">
-                    Continue with Google
-                </a>
-                <a href="{{ route('auth.facebook') }}"
-                class="flex items-center justify-center gap-2 w-full py-2 border border-gray-300 rounded-lg hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-700">
-                    <img src="https://www.svgrepo.com/show/452196/facebook-1.svg" class="h-5 w-5" alt="">
-                    Continue with Facebook
-                </a>
-            </div>--}}
+        <!-- Header -->
+        <h2 class="text-3xl font-bold text-center mb-6 text-gray-800 dark:text-white">
+            Welcome Back 👋
+        </h2>
 
-            <div class="relative mb-6">
-                <div class="absolute inset-0 flex items-center">
-                    <div class="w-full border-t border-gray-300 dark:border-gray-600"></div>
-                </div>
-                <div class="relative flex justify-center text-xs uppercase">
-                    <span class="px-2 bg-white dark:bg-gray-800 text-gray-500">or</span>
-                </div>
+        <!-- Social Login -->
+        <div class="space-y-3 mb-6">
+            <a href="#" class="w-full block border border-gray-300 dark:border-gray-600 rounded-lg py-2.5 text-center font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                Continue with Google
+            </a>
+            <a href="#" class="w-full block border border-gray-300 dark:border-gray-600 rounded-lg py-2.5 text-center font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                Continue with Facebook
+            </a>
+        </div>
+
+        <!-- Divider -->
+        <div class="flex items-center justify-center my-4">
+            <div class="flex-1 h-px bg-gray-300 dark:bg-gray-600"></div>
+            <span class="px-3 text-sm text-gray-500 dark:text-gray-400">or</span>
+            <div class="flex-1 h-px bg-gray-300 dark:bg-gray-600"></div>
+        </div>
+
+        <!-- Form -->
+        <form method="POST" action="{{ route('login') }}" class="space-y-4">
+            @csrf
+            <input type="email" name="email" placeholder="Email address" required
+                class="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-[#ff4b2b] focus:outline-none transition">
+
+            <input type="password" name="password" placeholder="Password" required
+                class="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-[#ff4b2b] focus:outline-none transition">
+
+            <div class="flex items-center justify-between">
+                <label class="flex items-center text-sm text-gray-700 dark:text-gray-400">
+                    <input type="checkbox" name="remember" class="mr-2 rounded border-gray-300 dark:border-gray-600 text-[#ff416c] focus:ring-[#ff4b2b]">
+                    Remember me
+                </label>
+                <a href="{{ route('password.request') }}" class="text-sm text-[#ff416c] hover:text-[#ff4b2b] transition font-medium">Forgot password?</a>
             </div>
 
-            {{-- Email / Password Form --}}
-            <form method="POST" action="{{ route('login') }}" class="space-y-4">
-                @csrf
+            <button type="submit"
+                class="w-full bg-gradient-to-r from-[#ff416c] to-[#ff4b2b] hover:opacity-90 text-white py-2.5 rounded-lg font-semibold shadow-lg transition-transform transform hover:-translate-y-0.5">
+                Sign In
+            </button>
+        </form>
 
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        Email Address
-                    </label>
-                    <input type="email" name="email" required
-                        class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:ring focus:ring-blue-500 focus:outline-none" />
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        Password
-                    </label>
-                    <input type="password" name="password" required
-                        class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:ring focus:ring-blue-500 focus:outline-none" />
-                </div>
-
-                <div class="flex justify-between items-center">
-                    <label class="flex items-center">
-                        <input type="checkbox" name="remember"
-                            class="rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500">
-                        <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">Remember me</span>
-                    </label>
-
-                    <a href="{{ route('password.request') }}"
-                    class="text-sm text-blue-600 dark:text-blue-400 hover:underline">
-                        Forgot Password?
-                    </a>
-                </div>
-
-                <button type="submit"
-                        class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition">
-                    Sign In
-                </button>
-            </form>
-
-            <p class="mt-4 text-center text-sm text-gray-600 dark:text-gray-400">
-                Don't have an account?
-                <a href="{{ route('register') }}" class="text-blue-600 dark:text-blue-400 hover:underline">
-                    Sign Up
-                </a>
-            </p>
-        </div>
+        <!-- Footer -->
+        <p class="text-sm text-center mt-5 text-gray-700 dark:text-gray-300">
+            Don’t have an account?
+            <a href="{{ route('register') }}" class="text-[#ff416c] hover:text-[#ff4b2b] font-semibold transition">Sign Up</a>
+        </p>
     </div>
-</x-guest-layout>
+</div>
+
+<script>
+function toggleModal() {
+    document.getElementById('loginModal').classList.toggle('hidden');
+}
+</script>

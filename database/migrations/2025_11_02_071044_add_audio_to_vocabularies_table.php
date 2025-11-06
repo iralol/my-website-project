@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('vocabularies', function (Blueprint $table) {
-            //
-        });
+        $table->string('audio_url')->nullable()->after('english_meaning');
+    });
     }
 
     /**
@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('vocabularies', function (Blueprint $table) {
-            //
-        });
+        $table->dropColumn('audio_url');
+    });
     }
 };
